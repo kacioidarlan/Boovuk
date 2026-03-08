@@ -40,11 +40,18 @@ interface GoogleBooksResponse {
 export async function searchByIsbn(isbn: string): Promise<LivroCreate> {
   validateIsbn(isbn)
 
-  const res = await fetch(`${BASE_URL}?q=isbn:${isbn}`)
+  const NETWORK_ERROR =
+    'Falha ao conectar no servidor para pesquisar o ISBN, favor verificar se você tem acesso a internet.'
+
+  let res: Response
+  try {
+    res = await fetch(`${BASE_URL}?q=isbn:${isbn}`)
+  } catch {
+    throw new Error(NETWORK_ERROR)
+  }
+
   if (!res.ok) {
-    throw new Error(
-      'Falha ao conectar no servidor para pesquisar o ISBN, favor verificar se você tem acesso a internet.',
-    )
+    throw new Error(NETWORK_ERROR)
   }
 
   const data: GoogleBooksResponse = await res.json()

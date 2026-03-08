@@ -11,7 +11,7 @@ export function SearchBar({ value, onChange, placeholder = 'Buscar livros...' }:
     <div className="relative flex items-center">
       <Search className="absolute left-3 w-4 h-4 text-slate-500 pointer-events-none" />
       <input
-        type="search"
+        type="text"
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}

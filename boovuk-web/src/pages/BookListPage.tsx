@@ -1,5 +1,5 @@
 import { useOptimistic } from 'react'
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import { useBooks, deleteLivro } from '@/db/hooks'
 import { useBookStore } from '@/store/bookStore'
@@ -8,7 +8,7 @@ import { SearchBar } from '@/components/search/SearchBar'
 import type { Livro } from '@/types/livro'
 
 export function BookListPage() {
-  const { searchQuery, setSearchQuery } = useBookStore()
+  const { searchQuery, setSearchQuery, setAddSheetOpen } = useBookStore()
   const books = useBooks(searchQuery) ?? []
 
   // useOptimistic do React 19 — remoção instantânea antes do Dexie confirmar
@@ -28,6 +28,20 @@ export function BookListPage() {
   }
 
   return (
+    <div className="flex flex-col min-h-screen">
+      {/* Header da home */}
+      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center gap-3">
+        <BookOpen className="text-blue-400 w-6 h-6 shrink-0" />
+        <h1 className="text-lg font-bold text-white tracking-tight flex-1">Boovuk</h1>
+        <button
+          onClick={() => setAddSheetOpen(true)}
+          className="bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all text-white rounded-full p-2"
+          aria-label="Adicionar livro"
+        >
+          <Plus className="w-5 h-5" />
+        </button>
+      </header>
+
     <div className="p-4 space-y-4">
       <SearchBar value={searchQuery} onChange={setSearchQuery} />
 
@@ -43,6 +57,7 @@ export function BookListPage() {
           ))}
         </div>
       )}
+    </div>
     </div>
   )
 }

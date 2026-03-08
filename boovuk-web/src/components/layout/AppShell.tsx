@@ -1,32 +1,14 @@
-import { Outlet, useNavigate, useLocation } from 'react-router-dom'
-import { BookOpen, Plus, Scan, Hash } from 'lucide-react'
+import { Outlet, useNavigate } from 'react-router-dom'
+import { BookOpen, Scan, Hash } from 'lucide-react'
 import { useBookStore } from '@/store/bookStore'
 
 export function AppShell() {
   const navigate = useNavigate()
-  const location = useLocation()
   const { isAddSheetOpen, setAddSheetOpen } = useBookStore()
-
-  const isHome = location.pathname === '/'
 
   return (
     <div className="flex flex-col min-h-screen max-w-lg mx-auto relative">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center gap-3">
-        <BookOpen className="text-blue-400 w-6 h-6 shrink-0" />
-        <h1 className="text-lg font-bold text-white tracking-tight">Boovuk</h1>
-        {isHome && (
-          <button
-            onClick={() => setAddSheetOpen(true)}
-            className="ml-auto bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all text-white rounded-full p-2"
-            aria-label="Adicionar livro"
-          >
-            <Plus className="w-5 h-5" />
-          </button>
-        )}
-      </header>
-
-      {/* Page content */}
+      {/* Cada página gerencia seu próprio header — sem header global aqui */}
       <main className="flex-1 overflow-y-auto">
         <Outlet />
       </main>
